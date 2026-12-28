@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,8 +54,8 @@ body{background:#fff}
 button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0f5c4a}
 .badge{color:#fff}
 .extra{align-self:center;background:#c62828;color:#fff;border-radius:12px;padding:2px 10px;margin:0 6px 10px;font-size:.85rem;line-height:1.35}
-#c2 .card .price{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
-#c2 .extra{margin:0;font-size:.75rem;padding:2px 7px}
+#c3 .card .price{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#c3 .extra{margin:0;font-size:.75rem;padding:2px 7px}
 header{min-height:440px;align-items:flex-start;padding:70px 24px 30px;text-align:start}
 #logo{position:absolute;top:12px;left:14px;width:52px;height:52px;border:2px dashed #fff;border-radius:50%;display:grid;place-items:center;font-size:.65rem}
 #slogan{margin:4px 0 16px}
@@ -83,6 +83,14 @@ nav a.on{background:#0f5c4a;border-color:#0f5c4a;color:#fff}
 #dm{position:absolute;top:14px;right:10px;width:42px;height:42px;padding:0;border:1px solid #fff;border-radius:50%;background:#0f5c4a;color:#fff;font-size:1.2rem}
 #logo{border:0;width:70px;height:70px}
 @media(min-width:800px){#logo{width:100px;height:100px}}
+dialog{scrollbar-width:none}dialog::-webkit-scrollbar{display:none}
+#menu .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#menu .grid .card{flex:0 0 calc((100% - 12px)/2);min-width:0}
+@media(max-width:420px){#menu .grid{gap:8px}#menu .grid .card{flex-basis:calc((100% - 8px)/2)}}
+@media(min-width:520px){#menu .grid .card{flex-basis:calc((100% - 24px)/3)}}
+@media(min-width:800px){#menu .grid{gap:16px}#menu .grid .card{flex-basis:calc((100% - 48px)/4)}}
+#menu .card .body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+#menu .card .body .price{margin-top:auto}
 </style>
 </head>
 <body>
@@ -97,7 +105,7 @@ nav a.on{background:#0f5c4a;border-color:#0f5c4a;color:#fff}
 // بدل هنا: الاسم، الأطباق والأثمنة. الترتيب: [عربية, Français, English]
 const NAME=["Sultan Kebab","Sultan Kebab","Sultan Kebab"];
 // d = [prix, noms, contenu (فارغ حاليا), رابط التصويرة]
-const MENU=[[["الأطباق", "Les plats", "Plates"], [[1300, ["طبق كباب لحم", "Plat Kebab viande", "Meat kebab plate"], ["", "", ""]], [900, ["طبق كباب لحم عربي", "Plat Kebab viande Arabi", "Meat kebab plate, Arabi"], ["", "", ""]], [1000, ["طبق شوارما دجاج", "Plat Chawarma poulet", "Chicken shawarma plate"], ["", "", ""]], [600, ["طبق شوارما دجاج عربي", "Plat Chawarma poulet Arabi", "Chicken shawarma plate, Arabi"], ["", "", ""]], [1600, ["أونتركوت", "Plat Entrecôte", "Entrecôte plate"], ["", "", ""]], [1000, ["فيلي دجاج", "Plat Filet de poulet", "Chicken fillet plate"], ["", "", ""]], [1000, ["بروشيت قلب", "Plat Brochettes cœur", "Heart skewers"], ["", "", ""]], [1300, ["بروشيت لحم متبل", "Plat Brochettes viande marinée", "Marinated meat skewers"], ["", "", ""]], [900, ["أجنحة دجاج مشوية", "Plat Ailes de poulet grillées", "Grilled chicken wings"], ["", "", ""]], [1300, ["أضنة كباب", "Plat Adana Kebab", "Adana kebab plate"], ["", "", ""]]]], [["سندويتش", "Sandwichs", "Sandwiches"], [[400, ["شوارما دجاج في الصحن", "Chawarma poulet à l’assiette", "Chicken shawarma on a plate"], ["", "", ""]], [600, ["كباب لحم في الصحن", "Kebab viande à l’assiette", "Meat kebab on a plate"], ["", "", ""]], [700, ["سندويتش أضنة", "Sandwich Adana", "Adana sandwich"], ["", "", ""]], [500, ["سندويتش بروشيت", "Sandwich Brochette", "Skewer sandwich"], ["", "", ""]]]], [["برغر", "Burgers", "Burgers"], [[400, ["برغر جونيور 60غ", "Burger Junior 60 g", "Burger Junior 60 g"], ["", "", ""]], [600, ["برغر كلاسيك 100غ", "Burger Classique 100 g", "Classic Burger 100 g"], ["", "", ""]], [1000, ["برغر 160غ", "Burger 160 g", "Burger 160 g"], ["", "", ""]], [500, ["برغر دجاج 200غ", "Burger Chicken 200 g", "Chicken Burger 200 g"], ["", "", ""]]]], [["العروض العائلية", "Formules familiales", "Family deals"], [[3500, ["وجبة عربي لحم عائلي", "Arabi viande familial", "Family meat Arabi"], ["", "", ""]], [2600, ["500 غ شوارما لحم", "500 g chawarma viande", "500 g meat shawarma"], ["", "", ""]], [5000, ["1 كغ شوارما لحم", "1 kg chawarma viande", "1 kg meat shawarma"], ["", "", ""]], [2500, ["وجبة عربي دجاج عائلي", "Arabi poulet familial", "Family chicken Arabi"], ["", "", ""]], [1500, ["500 غ شوارما دجاج", "500 g chawarma poulet", "500 g chicken shawarma"], ["", "", ""]], [3800, ["1 كغ شوارما دجاج", "1 kg chawarma poulet", "1 kg chicken shawarma"], ["", "", ""]]]]];
+const MENU=[[["الأطباق", "Les plats", "Plates"], [[1300, ["طبق كباب لحم", "Plat Kebab viande", "Meat kebab plate"], ["", "", ""]], [900, ["طبق كباب لحم عربي", "Plat Kebab viande Arabi", "Meat kebab plate, Arabi"], ["", "", ""]], [1000, ["طبق شوارما دجاج", "Plat Chawarma poulet", "Chicken shawarma plate"], ["", "", ""]], [600, ["طبق شوارما دجاج عربي", "Plat Chawarma poulet Arabi", "Chicken shawarma plate, Arabi"], ["", "", ""]], [1600, ["أونتركوت", "Plat Entrecôte", "Entrecôte plate"], ["", "", ""]], [1000, ["فيلي دجاج", "Plat Filet de poulet", "Chicken fillet plate"], ["", "", ""]], [1000, ["بروشيت قلب", "Plat Brochettes cœur", "Heart skewers"], ["", "", ""]], [1300, ["بروشيت لحم متبل", "Plat Brochettes viande marinée", "Marinated meat skewers"], ["", "", ""]], [900, ["أجنحة دجاج مشوية", "Plat Ailes de poulet grillées", "Grilled chicken wings"], ["", "", ""]], [1300, ["أضنة كباب", "Plat Adana Kebab", "Adana kebab plate"], ["", "", ""]]]], [["العروض العائلية", "Formules familiales", "Family deals"], [[3500, ["وجبة عربي لحم عائلي", "Arabi viande familial", "Family meat Arabi"], ["", "", ""]], [2600, ["500 غ شوارما لحم", "500 g chawarma viande", "500 g meat shawarma"], ["", "", ""]], [5000, ["1 كغ شوارما لحم", "1 kg chawarma viande", "1 kg meat shawarma"], ["", "", ""]], [2500, ["وجبة عربي دجاج عائلي", "Arabi poulet familial", "Family chicken Arabi"], ["", "", ""]], [1500, ["500 غ شوارما دجاج", "500 g chawarma poulet", "500 g chicken shawarma"], ["", "", ""]], [3800, ["1 كغ شوارما دجاج", "1 kg chawarma poulet", "1 kg chicken shawarma"], ["", "", ""]]]], [["سندويتش", "Sandwichs", "Sandwiches"], [[400, ["شوارما دجاج في الصحن", "Chawarma poulet à l’assiette", "Chicken shawarma on a plate"], ["", "", ""]], [600, ["كباب لحم في الصحن", "Kebab viande à l’assiette", "Meat kebab on a plate"], ["", "", ""]], [700, ["سندويتش أضنة", "Sandwich Adana", "Adana sandwich"], ["", "", ""]], [500, ["سندويتش بروشيت", "Sandwich Brochette", "Skewer sandwich"], ["", "", ""]]]], [["برغر", "Burgers", "Burgers"], [[400, ["برغر جونيور 60غ", "Burger Junior 60 g", "Burger Junior 60 g"], ["", "", ""]], [600, ["برغر كلاسيك 100غ", "Burger Classique 100 g", "Classic Burger 100 g"], ["", "", ""]], [1000, ["برغر 160غ", "Burger 160 g", "Burger 160 g"], ["", "", ""]], [500, ["برغر دجاج 200غ", "Burger Chicken 200 g", "Chicken Burger 200 g"], ["", "", ""]]]], [["المرافقات", "Accompagnements", "Sides"], [[400, ["سلطة الشاف", "Salade Chef", "Chef salad"], ["", "", ""]], [400, ["برغل", "Boulgour", "Bulgur"], ["", "", ""]], [400, ["رز برياني", "Riz biryani", "Biryani rice"], ["", "", ""]]]]];
 const NOTE={"0": ["3 مرافقات باطل من الأونتركوت حتى أضنة: فريت، رز برياني، برغل، سلطة الشاف، خضر سوتي، بطاطس Potatoes", "3 accompagnements offerts, de l’Entrecôte à l’Adana : Frites, riz biryani, boulgour, salade chef, légumes sautés, potatoes", "3 free sides, from Entrecôte to Adana: Fries, biryani rice, bulgur, chef salad, sautéed vegetables, potato wedges"], "2": ["فريت + كوكا: زيادة 200 دج", "Frites + Coca-Cola : supplément 200 DA", "Fries + Coca-Cola: 200 DA extra"]};
 const $=id=>document.getElementById(id);
 function show(l){
@@ -110,13 +118,13 @@ function show(l){
  [...g.children].slice(4).forEach(a=>{a.insertAdjacentHTML("afterbegin",`<b class="badge">${["+3 باطل","+3 offerts","+3 free"][l]}</b>`);g2.append(a)});
  const sides=[["🍟","فريت","Frites","Fries"],["🍚","رز برياني","Riz biryani","Biryani rice"],["🌾","برغل","Boulgour","Bulgur"],["🥗","سلطة الشاف","Salade chef","Chef salad"],["🥕","خضر سوتي","Légumes sautés","Sautéed vegetables"],["🥔","Potatoes","Potatoes","Potato wedges"]];
  g.after(Object.assign(document.createElement("div"),{innerHTML:`<h3 class="offer">${["أطباق فيها 3 مرافقات باطل (اختار 3)","Plats avec 3 accompagnements offerts (3 au choix)","Plates with 3 free sides (choose 3)"][l]}</h3><div class="pills">${sides.map(x=>`<span>${x[l+1]}</span>`).join("")}</div>`}),g2);
- $("menu").querySelectorAll("#c2 .price").forEach(p=>p.insertAdjacentHTML("beforeend",`<span class="extra" dir="ltr">+200 DA<br>Frites + Coca</span>`));
+ $("menu").querySelectorAll("#c3 .price").forEach(p=>p.insertAdjacentHTML("beforeend",`<span class="extra" dir="ltr">+200 DA<br>Frites + Coca</span>`));
  const T=[["بنة الكباب كيما لازم","Le vrai goût du kebab, à partager.","The real taste of kebab, made to share."],["قائمتنا","Notre menu","Our menu"],["زورونا","Rendez-nous visite","Visit us"],["لحظة للتذوق.","Un moment à savourer.","A moment to savour."]];
  ["slogan","go","visit","moment"].forEach((id,k)=>$(id).textContent=T[k][l]);
  $("cards").innerHTML=[["◷",["أوقات العمل","Horaires","Hours"],["كل يوم · 11:00 – 23:00","Tous les jours · 11:00 – 23:00","Every day · 11:00 – 23:00"]],["✆",["الهاتف","Téléphone","Phone"],Array(3).fill("<a href=\"tel:0555123456\"><bdi>0555 12 34 56</bdi></a>")],["⌖",["العنوان","Adresse","Address"],["دالي إبراهيم، الجزائر","Dely Ibrahim, Alger","Dely Ibrahim, Algiers"].map(t=>`<a href="https://www.google.com/maps/search/?api=1&query=Sultan+Kebab+Dely+Ibrahim+Alger" target="_blank" rel="noopener">${t}</a>`)]].map(x=>`<div><span>${x[0]}</span><p><b>${x[1][l]}</b><br>${x[2][l]}</p></div>`).join("");
  mark();
  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
- try{localStorage.setItem("lang",l)}catch(e){}
+ try{localStorage.setItem("lang2",l)}catch(e){}
 }
 function mark(){const links=[...document.querySelectorAll("#nav a")];let cur=0;links.forEach((a,i)=>{const s=document.getElementById("c"+i);if(s&&s.getBoundingClientRect().top<=110)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur))}
 addEventListener("scroll",mark,{passive:true});
@@ -124,8 +132,80 @@ function theme(d){document.documentElement.classList.toggle("dark",d);$("dm").te
 $("dm").onclick=()=>theme(!document.documentElement.classList.contains("dark"));
 try{if(localStorage.getItem("dark")=="1")theme(true)}catch(e){}
 $("langs").onclick=e=>{if(e.target.dataset.l)show(+e.target.dataset.l)};
-let s=0;try{s=+localStorage.getItem("lang")||0}catch(e){}
+let s=1;try{const v=localStorage.getItem("lang2");if(v!==null)s=+v}catch(e){}
 show([0,1,2].includes(s)?s:0);
+</script>
+<style>
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+.card{text-align:start;cursor:pointer}
+.pic{position:relative;border-bottom:3px solid #0f5c4a}
+.pic img,.pic .ph{display:grid;width:100%;aspect-ratio:4/3;object-fit:cover}
+.body{padding:2px 2px 8px}
+.body .extra{display:inline-block;margin:0 8px}
+#menu .card .price{display:block;margin:0;padding:4px 8px;text-align:start;color:#0f5c4a;font-weight:700;font-size:1.15rem}
+.dark #menu .card .price{color:#5fd0b0}
+.count{position:absolute;top:8px;inset-inline-end:8px;background:#0f5c4a;color:#fff;border:2px solid #fff;border-radius:12px;padding:0 9px}
+.hint{color:var(--mute);text-align:center;margin:12px 0 0;font-size:.95rem}
+#cart{position:fixed;left:12px;right:12px;margin:auto;max-width:480px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#0f5c4a;color:#fff;border:2px solid #fff;border-radius:30px;padding:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:8}
+#cart[hidden]{display:none}
+#dlg .ph,#dlg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--line)}
+#dlg h3{margin-top:10px}
+#info{padding-bottom:100px}
+dialog{width:min(440px,92vw);max-height:85vh;border:2px solid #0f5c4a;border-radius:16px;background:var(--bg);color:var(--ink);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--mute)}
+.qty{display:flex;gap:8px;align-items:center;white-space:nowrap}
+dialog button{min-width:36px}dialog button:disabled{opacity:.4}
+.main{background:#0f5c4a;color:#fff;border-color:#0f5c4a}
+.foot{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+@media print{.count,.hint,#cart,dialog{display:none}}
+</style>
+<button id="cart" type="button" hidden></button><dialog id="dlg"></dialog>
+<script>
+(()=>{
+const D=MENU.flatMap((c,ci)=>c[1].map((d,j)=>({p:d[0],n:d[1],offer:ci===0&&j>=4,burger:ci===3})));
+const S=[["فريت","Frites","Fries"],["رز برياني","Riz biryani","Biryani rice"],["برغل","Boulgour","Bulgur"],["سلطة الشاف","Salade chef","Chef salad"],["خضر سوتي","Légumes sautés","Sautéed vegetables"],["Potatoes","Potatoes","Potato wedges"]];
+const W={title:["اختياراتي","Ma sélection","My selection"],empty:["مازال ما اخترت والو","Aucun plat choisi","Nothing selected yet"],total:["المجموع","Total","Total"],clear:["مسح الكل","Tout effacer","Clear all"],close:["سكر","Fermer","Close"],add:["زيد","Ajouter","Add"],pick:["مرافقات باطل (حتى 3)","Accompagnements offerts (jusqu’à 3)","Free sides (up to 3)"],hint:["اعبز على الطبق باش تختارو","Touchez un plat pour le choisir","Tap a dish to choose it"],mine:["اختياراتي","Ma sélection","My selection"],qty:["أطباق","plat(s)","item(s)"],solo:["وحدو","Seul","On its own"],menu:["مع فريت وكوكا (+200 دج)","Avec frites + Coca (+200 DA)","With fries + Coke (+200 DA)"],show:["ورّي القائمة للسرفور","Montrez cette liste au serveur","Show this list to your waiter"]};
+let cart=[];try{cart=JSON.parse(localStorage.getItem("cart2"))||[]}catch(e){}
+cart=cart.filter(x=>D[x.i]);
+const dlg=document.getElementById("dlg"),btn=document.getElementById("cart");
+const L=()=>["ar","fr","en"].indexOf(document.documentElement.lang);
+const cur=()=>["دج","DA","DA"][L()];
+const price=x=>D[x.i].p+(x.f?200:0);
+const total=()=>cart.reduce((a,x)=>a+price(x)*x.q,0);
+function save(){try{localStorage.setItem("cart2",JSON.stringify(cart))}catch(e){}
+ const n=cart.reduce((a,x)=>a+x.q,0),l=L();btn.hidden=!n;btn.textContent=`${W.mine[l]} · ${n} ${W.qty[l]} · ${total()} ${cur()}`;
+ document.querySelectorAll("#menu .card").forEach((c,i)=>{const q=cart.reduce((a,x)=>a+(x.i==i?x.q:0),0),t=c.querySelector(".count");if(t){t.textContent="×"+q;t.hidden=!q}})}
+function add(i,s,f,q){const k=JSON.stringify([i,s,f]),x=cart.find(x=>JSON.stringify([x.i,x.s,x.f])===k);x?x.q+=q:cart.push({i,s,f,q});save()}
+function open(){if(!dlg.open)dlg.showModal?dlg.showModal():dlg.setAttribute("open","")}
+function list(){const l=L();
+ dlg.innerHTML=`<h3>${W.title[l]}</h3>`+(cart.length?cart.map((x,k)=>`<div class="row"><div>${D[x.i].n[l]}<small>${x.s?x.s.map(n=>S[n][l]).join(" · "):x.f?"+ Frites + Coca":""}</small><small>${price(x)*x.q} ${cur()}</small></div><span class="qty"><button data-m="${k}">−</button>${x.q}<button data-p="${k}">+</button></span></div>`).join("")+`<div class="row"><b>${W.total[l]}</b><b>${cart.reduce((a,x)=>a+price(x)*x.q,0)} ${cur()}</b></div><p>${W.show[l]}</p>`:`<p>${W.empty[l]}</p>`)+`<div class="foot"><button data-clear>${W.clear[l]}</button><button class="main" data-close>${W.close[l]}</button></div>`;open()}
+let pick=null;
+function choose(i){const l=L(),d=D[i],m=MENU.flatMap(c=>c[1])[i];pick={i,q:1};
+ dlg.innerHTML=(m[3]?`<img src="${m[3]}" alt="">`:`<div class="ph"></div>`)+`<h3>${d.n[l]}</h3>`+(m[2][l]?`<p>${m[2][l]}</p>`:"")+`<p><b>${d.p} ${cur()}</b></p>`
+ +(d.offer?`<p>${W.pick[l]}</p>`+S.map((s,n)=>`<label class="row">${s[l]}<input type="checkbox" value="${n}"></label>`).join(""):"")
+ +(d.burger?`<label class="row">${W.menu[l]}<input type="checkbox" id="f"></label>`:"")
+ +`<div class="foot"><span class="qty"><button data-q="-1">−</button><span id="q">1</span><button data-q="1">+</button></span><button class="main" data-ok></button></div><div class="foot"><button data-close>${W.close[l]}</button></div>`;
+ update();open();dlg.scrollTop=0}
+function update(){const f=dlg.querySelector("#f"),c=[...dlg.querySelectorAll("input[value]")],n=c.filter(x=>x.checked).length;c.forEach(x=>x.disabled=!x.checked&&n>=3);
+ dlg.querySelector("#q").textContent=pick.q;dlg.querySelector("[data-ok]").textContent=`${W.add[L()]} · ${(D[pick.i].p+(f&&f.checked?200:0))*pick.q} ${cur()}`}
+dlg.onchange=update;
+dlg.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,shut=()=>dlg.close?dlg.close():dlg.removeAttribute("open");
+ if("close" in d)return shut();
+ if(d.q){pick.q=Math.max(1,pick.q+ +d.q);return update()}
+ if("ok" in d){const c=[...dlg.querySelectorAll("input[value]:checked")].map(x=>+x.value),f=dlg.querySelector("#f");add(pick.i,c.length?c:null,!!(f&&f.checked),pick.q);return shut()}
+ if("clear" in d)cart=[];if(d.p)cart[d.p].q++;if(d.m&&--cart[d.m].q<1)cart.splice(d.m,1);save();list()};
+btn.onclick=list;
+function decorate(){document.querySelectorAll("#menu .card").forEach((c,i)=>{
+ const pic=document.createElement("div"),body=document.createElement("div");pic.className="pic";body.className="body";
+ const badge=c.querySelector(".badge"),img=c.querySelector("img,.ph"),price=c.querySelector(".price"),extra=c.querySelector(".extra");
+ body.append(...c.querySelectorAll("h3,p"));
+ const t=document.createElement("span");t.className="count";pic.append(img,t);body.append(price);if(extra)body.append(extra);if(badge)pic.append(badge);
+ c.replaceChildren(pic,body);c.tabIndex=0;c.setAttribute("role","button");c.onclick=()=>choose(i);c.onkeydown=e=>{if(e.key==="Enter")choose(i)}});
+ document.getElementById("menu").insertAdjacentHTML("afterbegin",`<p class="hint">${W.hint[L()]}</p>`);save()}
+const base=show;show=l=>{base(l);decorate()};decorate();
+})();
 </script>
 </body>
 </html>
