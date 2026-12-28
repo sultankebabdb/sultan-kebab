@@ -84,6 +84,11 @@ nav a.on{background:#0f5c4a;border-color:#0f5c4a;color:#fff}
 #logo{border:0;width:70px;height:70px}
 @media(min-width:800px){#logo{width:100px;height:100px}}
 dialog{scrollbar-width:none}dialog::-webkit-scrollbar{display:none}
+#menu #c3 .card .body{flex-direction:row;flex-wrap:wrap;direction:ltr;justify-content:space-between;align-content:space-between;align-items:center}
+#c3 .card .body h3,#c3 .card .body p{flex-basis:100%}
+html[dir=rtl] #c3 .card .body h3,html[dir=rtl] #c3 .card .body p{direction:rtl}
+#menu #c3 .card .body .price{margin:0;padding:4px 6px;font-size:1.05rem}
+#menu #c3 .card .body .extra{margin:0 6px 0 0;padding:2px 6px;font-size:.68rem;text-align:center}
 #menu .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 #menu .grid .card{flex:0 0 calc((100% - 12px)/2);min-width:0}
 @media(max-width:420px){#menu .grid{gap:8px}#menu .grid .card{flex-basis:calc((100% - 8px)/2)}}
@@ -166,7 +171,7 @@ dialog button{min-width:36px}dialog button:disabled{opacity:.4}
 (()=>{
 const D=MENU.flatMap((c,ci)=>c[1].map((d,j)=>({p:d[0],n:d[1],offer:ci===0&&j>=4,burger:ci===3})));
 const S=[["فريت","Frites","Fries"],["رز برياني","Riz biryani","Biryani rice"],["برغل","Boulgour","Bulgur"],["سلطة الشاف","Salade chef","Chef salad"],["خضر سوتي","Légumes sautés","Sautéed vegetables"],["Potatoes","Potatoes","Potato wedges"]];
-const W={title:["اختياراتي","Ma sélection","My selection"],empty:["مازال ما اخترت والو","Aucun plat choisi","Nothing selected yet"],total:["المجموع","Total","Total"],clear:["مسح الكل","Tout effacer","Clear all"],close:["سكر","Fermer","Close"],add:["زيد","Ajouter","Add"],pick:["مرافقات باطل (حتى 3)","Accompagnements offerts (jusqu’à 3)","Free sides (up to 3)"],hint:["اعبز على الطبق باش تختارو","Touchez un plat pour le choisir","Tap a dish to choose it"],mine:["اختياراتي","Ma sélection","My selection"],qty:["أطباق","plat(s)","item(s)"],solo:["وحدو","Seul","On its own"],menu:["مع فريت وكوكا (+200 دج)","Avec frites + Coca (+200 DA)","With fries + Coke (+200 DA)"],show:["ورّي القائمة للسرفور","Montrez cette liste au serveur","Show this list to your waiter"]};
+const W={title:["اختياراتي","Ma sélection","My selection"],empty:["مازال ما اخترت والو","Aucun plat choisi","Nothing selected yet"],total:["المجموع","Total","Total"],clear:["مسح الكل","Tout effacer","Clear all"],close:["إغلاق","Fermer","Close"],add:["زيد","Ajouter","Add"],pick:["مرافقات باطل (حتى 3)","Accompagnements offerts (jusqu’à 3)","Free sides (up to 3)"],hint:["اعبز على الطبق باش تختارو","Touchez un plat pour le choisir","Tap a dish to choose it"],mine:["اختياراتي","Ma sélection","My selection"],qty:["أطباق","plat(s)","item(s)"],solo:["وحدو","Seul","On its own"],menu:["مع فريت وكوكا (+200 دج)","Avec frites + Coca (+200 DA)","With fries + Coke (+200 DA)"],show:["ورّي القائمة للسرفور","Montrez cette liste au serveur","Show this list to your waiter"]};
 let cart=[];try{cart=JSON.parse(localStorage.getItem("cart2"))||[]}catch(e){}
 cart=cart.filter(x=>D[x.i]);
 const dlg=document.getElementById("dlg"),btn=document.getElementById("cart");
